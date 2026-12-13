@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="aurora" x1="12" y1="24" x2="53" y2="14" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#11D8E5" />
+      <stop offset="1" stop-color="#7167FF" />
+    </linearGradient>
+    <linearGradient id="peak" x1="12" y1="40" x2="51" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FCFF" />
+      <stop offset="1" stop-color="#42DDF3" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="19" fill="#020D27" />
+  <path d="M10 31C20 15 34 8 50 11c-8 1-17 5-24 11-6 5-11 11-16 9Z" fill="url(#aurora)" />
+  <path d="m10 46 12-10 5 4 9-14 8 9 4-2 7 11-11-6-4 3-7-8-7 12-5-4-11 5Z" fill="url(#peak)" />
+  <circle cx="18" cy="21" r="1.2" fill="#D5F9FF" />
+  <circle cx="43" cy="17" r="1" fill="#D5F9FF" />
+</svg>

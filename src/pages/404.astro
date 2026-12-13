@@ -1,0 +1,27 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found — PolarSyntax" noindex>
+  <div class="page-shell">
+    <Header />
+    <main id="main-content" class="not-found" aria-labelledby="not-found-title">
+      <p class="section-label">404 · Page not found</p>
+      <h1 id="not-found-title">
+        This path ends
+        <br />
+        <span>in the snow.</span>
+      </h1>
+      <p>The page you’re looking for may have moved or may not exist.</p>
+      <a class="github-link" href="/">
+        <span>Return to the homepage</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path d="M4 10h11M10 5l5 5-5 5" />
+        </svg>
+      </a>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>

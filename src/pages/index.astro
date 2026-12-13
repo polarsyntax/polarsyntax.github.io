@@ -1,0 +1,92 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <div class="page-shell">
+    <Header />
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-spark" aria-hidden="true"></span>Independent Mobile App Development
+          </p>
+          <h1 id="hero-title">
+            A little more <span>thought</span> in every tap.
+          </h1>
+          <p class="hero-intro">Building thoughtful mobile experiences for everyday life.</p>
+
+          <div class="platform-note" aria-label="Platforms: Android and iOS">
+            <span>Android</span>
+            <span class="platform-divider" aria-hidden="true"></span>
+            <span>iOS</span>
+          </div>
+
+          <a class="github-link" href="https://github.com/PolarSyntax">
+            <span>Explore PolarSyntax on GitHub</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M4 10h11M10 5l5 5-5 5" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-glow"></div>
+          <div class="art-orbit art-orbit-one"></div>
+          <div class="art-orbit art-orbit-two"></div>
+          <div class="art-stars">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+          <img
+            class="hero-wordmark"
+            src="/images/brand/polarsyntax-wordmark.jpg"
+            width="1090"
+            height="520"
+            alt=""
+            decoding="async"
+            fetchpriority="high"
+          />
+          <span class="art-caption">
+            PolarSyntax <span>·</span> Mobile software
+          </span>
+        </div>
+      </section>
+
+      <section class="approach" aria-labelledby="approach-title">
+        <div class="approach-heading">
+          <p class="section-label">A thoughtful approach</p>
+          <h2 id="approach-title">
+            Made for mobile.
+            <br />
+            <span>Refined for real life.</span>
+          </h2>
+        </div>
+        <div class="principles">
+          <article class="principle">
+            <span class="principle-number">01</span>
+            <div>
+              <h3>Clear by design</h3>
+              <p>Useful experiences should feel natural from the very first tap.</p>
+            </div>
+          </article>
+          <article class="principle">
+            <span class="principle-number">02</span>
+            <div>
+              <h3>Considered in detail</h3>
+              <p>Small choices shape how dependable and enjoyable an app feels.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+</BaseLayout>
