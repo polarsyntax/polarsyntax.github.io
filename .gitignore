@@ -18,3 +18,7 @@ Desktop.ini
 # Local editor settings
 .idea/
 .vscode/
+
+# Private product review material and local design references
+.review/
+_design_input/

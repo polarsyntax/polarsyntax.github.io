@@ -1,0 +1,28 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import BaseLayout from './BaseLayout.astro';
+import { brand, review, readLegal } from '../site';
+import '../styles/product.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const { email } = readLegal();
+---
+
+<BaseLayout title={title + ' — ' + brand} description={description}>
+  <div class="page-shell">
+    <Header />
+    <main id="main-content" class="product">
+      {review && <p class="review">Private preview · Publication on hold</p>}
+      <slot />
+      <address id="contact">
+        Contact {brand} · <a href={'mailto:' + email}>{email}</a>
+      </address>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>

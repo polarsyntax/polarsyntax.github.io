@@ -1,5 +1,9 @@
+---
+import { brand } from '../site';
+---
+
 <header class="site-header">
-  <a class="brand" href="/" aria-label="PolarSyntax home">
+  <a class="brand" href="/" aria-label={brand + ' home'}>
     <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient
@@ -34,7 +38,7 @@
       <circle cx="43" cy="17" r="1" fill="#D5F9FF" />
     </svg>
     <span class="brand-name">
-      Polar<span>Syntax</span>
+      Polar<span>Syntax</span> Studio
     </span>
   </a>
 

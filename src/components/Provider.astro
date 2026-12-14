@@ -1,0 +1,39 @@
+---
+import { brand, readLegal } from '../site';
+
+interface Props {
+  context: 'privacy' | 'terms' | 'website';
+}
+const { context } = Astro.props;
+const { name, country, register, nip, approvedCorrespondenceAddress } = readLegal();
+const role =
+  context === 'privacy'
+    ? 'Data controller'
+    : context === 'terms'
+      ? 'Service provider'
+      : 'Website operator and data controller';
+---
+
+<section>
+  <h2>{role}</h2>
+  <p>
+    <strong>{name}</strong> is the {role.toLowerCase()} and operates as a sole proprietor in{' '}
+    {country} under the commercial brand {brand}.
+  </p>
+  {context !== 'privacy' && (
+    <p>
+      Registered in the {register}. Polish tax identification number (NIP) {nip}.
+    </p>
+  )}
+  {context !== 'privacy' && approvedCorrespondenceAddress && (
+    <p>Correspondence address · {approvedCorrespondenceAddress}</p>
+  )}
+  <p>
+    <a href="#contact">Contact the {context === 'privacy' ? 'controller' : 'provider'}</a>
+  </p>
+  {context !== 'website' && (
+    <p>
+      <a href="/legal/">Website disclosures and contact details</a>
+    </p>
+  )}
+</section>

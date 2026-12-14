@@ -1,0 +1,70 @@
+---
+import { brand, readLegal } from '../../../site';
+import Provider from '../../../components/Provider.astro';
+import Sections from '../../../components/Sections.astro';
+import ProductLayout from '../../../layouts/ProductLayout.astro';
+
+import AndroidNotices from '../../../components/AndroidNotices.astro';
+
+import { enabled, pages, product, readContent, type Page } from '../../../products/motivateme';
+
+export function getStaticPaths() {
+  if (!enabled) return [];
+  return (Object.keys(pages) as Page[]).map((key) => ({
+    params: { page: pages[key].slice(0, -1) || undefined },
+    props: { key },
+  }));
+}
+interface Props {
+  key: Page;
+}
+const { key } = Astro.props;
+const { copy, inventory } = readContent();
+const page = copy[key];
+const pageSections =
+  key === 'privacy' ? [...page.sections, ...readLegal().contactPrivacy] : page.sections;
+const overview = key === 'overview';
+const url = (id: Page) => product.path + pages[id];
+const links = [
+  ['privacy', 'Privacy Policy'],
+  ['terms', 'Terms of Service'],
+  ['licenses', 'Licenses'],
+  ['android', 'Android notices'],
+] as const;
+---
+
+<ProductLayout title={page.title} description={page.description}>
+  <p class="section-label">{overview ? brand : <a href={product.path}>← {product.name}</a>}</p>
+  <h1>{page.title}</h1>
+  <p class="lead">{page.description}</p>
+  {overview && (
+    <div class="availability">
+      {product.googlePlay ? (
+        <a href={product.googlePlay}>Get it on Google Play</a>
+      ) : (
+        <strong>Coming soon on Google Play</strong>
+      )}
+    </div>
+  )}
+  <nav aria-label="MotivateMe information">
+    {links.map(([id, label]) => (
+      <a href={url(id)} aria-current={key === id ? 'page' : undefined}>
+        {label}
+      </a>
+    ))}
+  </nav>
+  {(key === 'privacy' || key === 'terms') && <Provider context={key} />}
+  <Sections sections={pageSections} />
+  {key === 'licenses' && (
+    <a class="github-link" href={url('android')}>
+      Android · {inventory.applicationVersion} (build {inventory.buildIdentifier}) →
+    </a>
+  )}
+  {key === 'terms' && (
+    <p>
+      See <a href={url('android')}>Android third-party notices</a> for the applicable licenses and
+      credits.
+    </p>
+  )}
+  {key === 'android' && <AndroidNotices inventory={inventory} />}
+</ProductLayout>

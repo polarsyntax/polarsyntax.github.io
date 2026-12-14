@@ -1,0 +1,70 @@
+---
+import type { Inventory } from '../products/motivateme';
+interface Props {
+  inventory: Inventory;
+}
+const { applicationVersion, buildIdentifier, entries, licenses, archiveTexts } =
+  Astro.props.inventory;
+---
+
+<p>
+  Android {applicationVersion} · Build {buildIdentifier}
+</p>
+<nav aria-label="On this page">
+  <a href="#components">Components ({entries.length})</a>
+  <a href="#licenses">License texts</a>
+  {archiveTexts.length > 0 && <a href="#archives">Archive texts</a>}
+</nav>
+<h2 id="components">Components</h2>
+{entries.map(({ name, coordinates, project, embedded, licenseIds, copyrightNotices, files }) => (
+  <details>
+    <summary>
+      {name}
+      {coordinates[0] && <code>{coordinates[0]}</code>}
+    </summary>
+    {coordinates.slice(1).map((value) => (
+      <code>{value}</code>
+    ))}
+    {project && (
+      <a href={project} rel="noreferrer">
+        Project website
+      </a>
+    )}
+    {embedded && <p>Includes {embedded}</p>}
+    <ul>
+      {licenseIds.map((id) => (
+        <li>
+          <a href={'#license-' + id}>{id}</a>
+        </li>
+      ))}
+      {files.map(({ kind, archive, number }) => (
+        <li>
+          <a href={'#archive-' + number}>
+            {kind} · {archive} · release input
+          </a>
+        </li>
+      ))}
+    </ul>
+    {copyrightNotices.map((line) => (
+      <div class="credit">{line}</div>
+    ))}
+  </details>
+))}
+<h2 id="licenses">License texts</h2>
+{licenses.map(({ id, name, spdxIdentifier, text }) => (
+  <section>
+    <h3 id={'license-' + id}>{id}</h3>
+    {name && <p>{name}</p>}
+    {spdxIdentifier && <p>SPDX identifier · {spdxIdentifier}</p>}
+    <pre><code>{text}</code></pre>
+    <a href="#components">Back to components</a>
+  </section>
+))}
+{archiveTexts.length > 0 && <h2 id="archives">Archive texts</h2>}
+{archiveTexts.map((text, index) => (
+  <section>
+    <h3 id={'archive-' + (index + 1)}>Release input text {index + 1}</h3>
+    <pre><code>{text}</code></pre>
+    <a href="#components">Back to components</a>
+  </section>
+))}

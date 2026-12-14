@@ -1,7 +1,9 @@
 ---
+import { brand } from '../site';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { enabled, product } from '../products/motivateme';
 ---
 
 <BaseLayout>
@@ -26,7 +28,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
 
           <a class="github-link" href="https://github.com/PolarSyntax">
-            <span>Explore PolarSyntax on GitHub</span>
+            <span>Explore {brand} on GitHub</span>
             <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
               <path d="M4 10h11M10 5l5 5-5 5" />
             </svg>
@@ -54,7 +56,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             fetchpriority="high"
           />
           <span class="art-caption">
-            PolarSyntax <span>·</span> Mobile software
+            {brand} <span>·</span> Mobile software
           </span>
         </div>
       </section>
@@ -67,6 +69,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <br />
             <span>Refined for real life.</span>
           </h2>
+          {enabled && (
+            <p>
+              <a class="header-link" href={product.path}>
+                Explore {product.name} →
+              </a>
+            </p>
+          )}
         </div>
         <div class="principles">
           <article class="principle">

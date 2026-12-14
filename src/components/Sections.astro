@@ -1,0 +1,15 @@
+---
+import type { Section } from '../site';
+interface Props {
+  sections: Section[];
+}
+---
+
+{Astro.props.sections.map(({ heading, paragraphs }) => (
+  <section>
+    <h2>{heading}</h2>
+    {paragraphs.map((text) => (
+      <p>{text}</p>
+    ))}
+  </section>
+))}

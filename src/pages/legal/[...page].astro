@@ -1,0 +1,24 @@
+---
+import { hasLegal, readLegal } from '../../site';
+import ProductLayout from '../../layouts/ProductLayout.astro';
+import Provider from '../../components/Provider.astro';
+import Sections from '../../components/Sections.astro';
+
+export function getStaticPaths() {
+  return hasLegal ? [{ params: { page: undefined } }] : [];
+}
+const { website, contactPrivacy } = readLegal();
+const title = 'Website information and privacy';
+---
+
+<ProductLayout
+  title={title}
+  description="Who operates this website, how hosting and email work, and how to exercise your privacy rights."
+>
+  <p class="section-label">
+    <a href="/">← Home</a>
+  </p>
+  <h1>{title}</h1>
+  <Provider context="website" />
+  <Sections sections={[...website, ...contactPrivacy]} />
+</ProductLayout>

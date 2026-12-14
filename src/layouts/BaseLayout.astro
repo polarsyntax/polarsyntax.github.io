@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { brand } from '../site';
 
 interface Props {
   title?: string;
@@ -8,8 +9,9 @@ interface Props {
 }
 
 const {
-  title = 'PolarSyntax — Independent Mobile App Development',
-  description = 'PolarSyntax is an independent mobile application development brand building thoughtful mobile experiences for everyday life.',
+  title = brand + ' — Independent Mobile App Development',
+  description = brand +
+    ' is an independent mobile application development brand building thoughtful mobile experiences for everyday life.',
   noindex = false,
 } = Astro.props;
 
@@ -32,12 +34,12 @@ const shareImage = new URL('/images/brand/social-card.jpg', site);
     <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#050b1a" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="PolarSyntax" />
+    <meta property="og:site_name" content={brand} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl.href} />
     <meta property="og:image" content={shareImage.href} />
-    <meta property="og:image:alt" content="PolarSyntax aurora and mountain logo" />
+    <meta property="og:image:alt" content={brand + ' aurora and mountain logo'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

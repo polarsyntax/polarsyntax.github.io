@@ -1,6 +1,13 @@
+---
+import { brand, hasLegal } from '../site';
+---
+
 <footer class="site-footer">
-  <p>Copyright © {new Date().getFullYear()} PolarSyntax. All rights reserved.</p>
+  <p>
+    Copyright © {new Date().getFullYear()} {brand}. All rights reserved.
+  </p>
+  {hasLegal && <a href="/legal/">Website information and privacy</a>}
   <span class="footer-signature" aria-hidden="true">
-    POLARSYNTAX <span>·</span> MOBILE SOFTWARE
+    {brand} <span>·</span> MOBILE SOFTWARE
   </span>
 </footer>
