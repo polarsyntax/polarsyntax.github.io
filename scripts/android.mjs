@@ -11,7 +11,7 @@ if (mode === 'review') {
   const { build } = await import('astro');
   await build({ outDir: '.review/dist', vite: { define: { __LOCAL_REVIEW__: true } } });
 } else if (mode === 'import' && approval === '--approved') {
-  save(input, 'approved/motivateme/android.json');
+  save(input, 'approved/leafnova/android.json');
 } else {
   throw new Error(
     'For a reviewed, cleared report use npm run import:android -- <report> --approved',

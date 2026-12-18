@@ -29,7 +29,7 @@ export function readReport(path) {
   const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
   const schema = read(join(dirname(path), 'THIRD_PARTY_LICENSES.schema.json'));
   requireField(
-    schema.$id === 'motivateme-third-party-licenses-v1' &&
+    schema.$id === 'leafnova-third-party-licenses-v1' &&
       schema.$schema === 'https://json-schema.org/draft/2020-12/schema',
     'Expected the Android v1 draft 2020-12 schema',
   );
@@ -111,8 +111,8 @@ export function project(report, validate, review = false) {
     unresolvedIssues,
   } = report;
   requireField(
-    schemaVersion === 1 && productId === 'motivateme' && platform === 'android',
-    'Expected MotivateMe Android schemaVersion 1',
+    schemaVersion === 1 && productId === 'leafnova' && platform === 'android',
+    'Expected LeafNova Android schemaVersion 1',
   );
   required(applicationVersion, 'release version');
   required(buildIdentifier, 'build identifier');

@@ -4,17 +4,17 @@ import { review, type Section } from '../site';
 import type { Product } from './product';
 
 export const product: Product = {
-  name: 'MotivateMe',
-  path: '/apps/motivateme/',
+  name: 'LeafNova',
+  path: '/apps/leafnova/',
   googlePlay: null,
   appStore: null,
 };
 
 if (
   product.googlePlay &&
-  product.googlePlay !== 'https://play.google.com/store/apps/details?id=com.polarsyntax.motivateme'
+  product.googlePlay !== 'https://play.google.com/store/apps/details?id=com.polarsyntax.leafnova'
 ) {
-  throw new Error('Expected the official MotivateMe Google Play listing');
+  throw new Error('Expected the official LeafNova Google Play listing');
 }
 
 export const pages = {
@@ -47,7 +47,7 @@ export interface Inventory {
   archiveTexts: string[];
 }
 
-const folder = review ? '.review' : 'approved/motivateme';
+const folder = review ? '.review' : 'approved/leafnova';
 export const enabled = review || existsSync(folder + '/pages.json');
 
 export function readContent() {

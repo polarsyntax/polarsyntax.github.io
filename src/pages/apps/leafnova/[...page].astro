@@ -6,7 +6,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
 
 import AndroidNotices from '../../../components/AndroidNotices.astro';
 
-import { enabled, pages, product, readContent, type Page } from '../../../products/motivateme';
+import { enabled, pages, product, readContent, type Page } from '../../../products/leafnova';
 
 export function getStaticPaths() {
   if (!enabled) return [];
@@ -46,7 +46,7 @@ const links = [
       )}
     </div>
   )}
-  <nav aria-label="MotivateMe information">
+  <nav aria-label="LeafNova information">
     {links.map(([id, label]) => (
       <a href={url(id)} aria-current={key === id ? 'page' : undefined}>
         {label}
